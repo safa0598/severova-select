@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Каталог severova.select</title>
+<meta name="claude:search" content="Мобильный каталог бутика severova.select: женские сумки, украшения, очки и часы. Покупательница листает разделы, фильтрует по брендам, открывает карточку товара с галереей деталей и оформляет заказ. Белый минималистичный стиль в духе галерейных бутиков, работает как Telegram Mini App и как сайт.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Tenor+Sans&family=Manrope:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0a0a0a;--mut:#6b6b6b;--line:#e6e6e6;--tile:#f4f3f1;--art:#9c958b}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Manrope',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.t{font-family:'Tenor Sans','Manrope',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-weight:400}
+.mut{color:var(--mut)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg)}
+.bar{height:60px;display:grid;grid-template-columns:96px 1fr 96px;align-items:center;padding-inline:8px}
+.logo{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1}
+.logo b{font:600 24px/1 'Cormorant Garamond',serif;letter-spacing:.22em}
+.logo i{font-style:normal;font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--mut)}
+.ic{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;position:relative}
+.ic svg{width:21px;height:21px;fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.ic em{position:absolute;top:6px;right:4px;min-width:16px;height:16px;border-radius:8px;background:var(--ink);color:#fff;font:600 10px/16px 'Manrope';font-style:normal;text-align:center;padding:0 4px}
+.ic em:empty{display:none}
+.right{justify-self:end;display:flex}
+nav{display:flex;justify-content:center;gap:clamp(18px,4vw,40px);height:44px;align-items:center;border-bottom:1px solid var(--line);overflow-x:auto;padding-inline:16px;white-space:nowrap}
+nav a{font-size:12px;padding:12px 0;border-bottom:1px solid transparent}
+nav a.on{border-color:var(--ink)}
+</style>
+<header>
+<div class="bar">
+<div><button class="ic" id="openSearch" aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button></div>
+<a class="logo" href="#home" aria-label="severova.select — на главную"><b>SEVEROVA</b><i>select</i></a>
+<div class="right"><a class="ic" href="#favorites" aria-label="Избранное"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><em id="favCount"></em></a></div>
+</div>
+<nav id="nav" aria-label="Разделы">
+<a class="t" href="#bags" data-c="bags">Сумки</a>
+<a class="t" href="#jewelry" data-c="jewelry">Украшения</a>
+<a class="t" href="#glasses" data-c="glasses">Очки</a>
+<a class="t" href="#watches" data-c="watches">Часы</a>
+</nav>
+</header>
+
+<style>
+.hero{background:var(--tile);display:grid;place-items:center;padding:clamp(20px,5vw,56px) 16px 0}
+.hero svg{width:min(100%,760px);height:auto;display:block}
+.lead{text-align:center;padding:32px 16px 48px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lead h1{margin:0;font-size:clamp(22px,4vw,32px);line-height:1.3}
+.lead p{margin:0;max-width:34em}
+.link{font-size:12px;border-bottom:1px solid var(--ink);padding:10px 0 4px}
+h2.t{font-size:15px;margin:0;text-align:center}
+.sec{padding-block:36px}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2px;row-gap:28px;margin-top:22px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;display:flex;flex-direction:column;text-align:center}
+.ph{aspect-ratio:4/5;background:var(--tile);display:grid;place-items:center;overflow:hidden}
+.ph svg{width:46%;height:auto;fill:none;stroke:var(--art);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ph img{width:100%;height:100%;object-fit:cover}
+.card .b{margin-top:12px;font-size:11px}
+.card .n{font-size:14px;color:var(--mut);padding-inline:8px}
+.card .p{font-size:14px;font-weight:500}
+.tag{position:absolute;top:10px;left:10px;background:var(--bg);font-size:11px;padding:3px 8px}
+.tag.o{background:var(--ink);color:#fff}
+.heart{position:absolute;top:0;right:0}
+.heart.on svg{fill:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:22px}
+@media(min-width:900px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cats a{display:flex;flex-direction:column;text-align:center}
+.cats .ph{aspect-ratio:1/1}
+.cats span{padding:14px 0 4px;font-size:13px}
+.cats small{font-size:13px;color:var(--mut)}
+.trust{border-block:1px solid var(--line);text-align:center;padding:48px 16px;margin-top:40px}
+.trust ul{list-style:none;padding:0;margin:18px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;max-width:760px}
+.trust li{font-size:15px}
+.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:22px}
+.steps div{flex:1 1 200px;max-width:300px;text-align:center;padding:18px 14px;background:var(--tile)}
+.steps b{display:block;font-weight:600;margin-bottom:4px}
+.steps p{margin:0;font-size:14px;color:var(--mut)}
+footer{padding:36px 16px 48px;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:48px}
+.cur{display:flex;border:1px solid var(--line)}
+.cur button{width:48px;height:36px;border:0;background:var(--bg);cursor:pointer;font-size:14px}
+.cur button.on{background:var(--ink);color:#fff}
+</style>
+<main id="app" class="wrap" aria-live="polite">
+<p class="note">Загрузка каталога…</p>
+</main>
+
+<style>
+.top{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 0 8px;text-align:center}
+.top h1{margin:0;font-size:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scroll-snap-type:x proximity}
+.chips button{flex:none;height:40px;padding:0 16px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;white-space:nowrap}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-block:1px solid var(--line);margin-top:12px;min-height:52px;font-size:14px}
+.tools label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.tools input{width:18px;height:18px;accent-color:var(--ink)}
+.tools select{height:44px;border:0;background:var(--bg);font-size:16px;cursor:pointer}
+.empty{text-align:center;padding:60px 16px;color:var(--mut)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;color:var(--mut)}
+.pv{display:grid;gap:28px;padding-bottom:20px}
+@media(min-width:900px){.pv{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:start}}
+.gal{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.slide .ph svg{width:40%}
+.slide figcaption{position:absolute;left:12px;bottom:12px;background:var(--bg);font-size:13px;padding:4px 10px}
+.arrows{position:absolute;inset:auto 8px 8px auto;display:flex;gap:6px}
+.arrows button{width:44px;height:44px;border:0;background:var(--bg);cursor:pointer;font-size:18px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:8px}
+.thumbs button{flex:0 0 64px;border:1px solid transparent;background:none;padding:0;cursor:pointer}
+.thumbs button.on{border-color:var(--ink)}
+.thumbs .ph svg{width:44%}
+.info{display:flex;flex-direction:column;gap:10px}
+.info .b{font-size:12px}
+.info h1{margin:0;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2}
+.price{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.price strong{font-size:22px;font-weight:500}
+.state{font-size:14px;display:flex;align-items:center;gap:8px}
+.state i{width:8px;height:8px;border-radius:50%;background:#3f7a55}
+.state i.o{background:#a07a3c}
+.btn{height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:12px;cursor:pointer;width:100%}
+.btn.l{background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:6px}
+.row2 .btn.l svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.4}
+.row2 .btn.l.on svg{fill:var(--ink)}
+.desc{margin:8px 0 0}
+dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 12px;margin:6px 0 0;font-size:15px}
+dt{color:var(--mut)}dd{margin:0}
+.box{background:var(--tile);padding:20px;margin-top:8px}
+.box h2{margin:0 0 10px;font-size:13px}
+.box ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.small{font-size:13px;color:var(--mut);margin:0}
+</style>
+
+<style>
+form{display:grid;gap:4px;max-width:560px;margin:0 auto}
+.sum{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.sum .ph{width:72px;flex:none}
+.sum .ph svg{width:52%}
+.f{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.f span{font-size:13px;color:var(--mut)}
+.f input,.f textarea{border:0;padding:6px 0;font-size:16px;background:transparent;outline:none}
+.f textarea{resize:vertical;min-height:70px}
+.f:focus-within{border-color:var(--ink)}
+fieldset{border:0;padding:0;margin:20px 0 4px;display:grid;gap:8px}
+legend{font-size:13px;margin-bottom:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:14px 16px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--ink)}
+.opt input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--ink)}
+.opt b{display:block;font-weight:600;font-size:15px}
+.opt small{font-size:13px;color:var(--mut)}
+.done{text-align:center;max-width:520px;margin:0 auto;padding:48px 0;display:flex;flex-direction:column;gap:14px;align-items:center}
+.done svg{width:48px;height:48px;fill:none;stroke:var(--ink);stroke-width:1.2}
+.done pre{white-space:pre-wrap;text-align:left;background:var(--tile);padding:16px;font:14px/1.5 'Manrope',sans-serif;width:100%;margin:0}
+.srch{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column}
+.srch.on{display:flex}
+.srch .in{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.srch input{flex:1;height:48px;border:0;font-size:16px;outline:none;background:transparent}
+.srch ul{list-style:none;margin:0;padding:0 16px;overflow-y:auto}
+.srch li a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;font-size:14px;z-index:50;max-width:calc(100% - 32px);display:none}
+.toast.on{display:block}
+</style>
+<div class="srch" id="srch" role="dialog" aria-label="Поиск по каталогу">
+<div class="in"><label for="q" class="mut" style="display:grid;place-items:center;width:32px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></label><input id="q" type="search" placeholder="Бренд или модель" autocomplete="off"><button class="ic" id="closeSearch" aria-label="Закрыть поиск"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<ul id="res"></ul>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<footer id="foot">
+<div class="cur" role="group" aria-label="Валюта цен"><button data-cur="RUB">₽</button><button data-cur="USD">$</button><button data-cur="EUR">€</button></div>
+<span id="rateNote"></span>
+<span>© severova.select · Оригиналы с доставкой по всему миру</span>
+</footer>
+
+<!-- В Telegram этот скрипт подключает Mini App. В превью он блокируется и ни на что не влияет. -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+{
+/* ===== Настройки ===== */
+const CONFIG = {
+  telegram: '',            // ник байерши в Telegram без @, например 'severova_select'
+  api: '',                 // адрес сервера бота: оттуда берутся товары и туда уходят заказы
+  rates: {USD: 83.25, EUR: 89.92},   // курс ЦБ РФ на 8 декабря 2026 — бот будет обновлять сам
+  ratesDate: '8 декабря 2026'
+};
+
+const CATS = [
+  {id:'bags', name:'Сумки'},
+  {id:'jewelry', name:'Украшения'},
+  {id:'glasses', name:'Очки'},
+  {id:'watches', name:'Часы'}
+];
+const SHOTS = {
+  bags:['Общий вид','Фурнитура','Строчка','Внутри','Серийный номер','На плече','Комплект'],
+  jewelry:['Общий вид','Крупный план','Клеймо и проба','На руке','Комплект'],
+  glasses:['Общий вид','Сбоку','Дужка','На лице','Футляр'],
+  watches:['Циферблат','Корпус сбоку','Задняя крышка','Застёжка','На руке','Документы и коробка']
+};
+const ART = {
+  bags:'<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M40 58c0-18 9-28 20-28s20 10 20 28"/><path d="M24 58h72l6 56a6 6 0 0 1-6 7H24a6 6 0 0 1-6-7z"/><path d="M24 58h72l-6 22H30z"/><rect x="55" y="76" width="10" height="8" rx="1.5"/></svg>',
+  jewelry:'<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M26 34c4 44 64 44 68 0"/><circle cx="35" cy="56" r="4"/><circle cx="42" cy="62" r="4"/><circle cx="50" cy="66" r="4"/><circle cx="60" cy="67" r="4"/><circle cx="70" cy="66" r="4"/><circle cx="78" cy="62" r="4"/><circle cx="85" cy="56" r="4"/><path d="M60 72v6"/><path d="M60 78l7 8-7 10-7-10z"/></svg>',
+  glasses:'<svg viewBox="0 0 120 140" aria-hidden="true"><rect x="14" y="58" width="40" height="28" rx="13"/><rect x="66" y="58" width="40" height="28" rx="13"/><path d="M54 66c4-5 8-5 12 0"/><path d="M14 64l-7-5M106 64l7-5"/></svg>',
+  watches:'<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M50 22h20l-2 24H52z"/><path d="M52 94h16l2 24H50z"/><circle cx="60" cy="70" r="24"/><circle cx="60" cy="70" r="18"/><path d="M60 70V58M60 70l8 5"/><path d="M84 67v6"/></svg>'
+};
+
+/* Демо-товары. После подключения бота список приходит с сервера, а фото — из ваших снимков. */
+const DEMO = [
+  {id:'lv-neverfull', cat:'bags', brand:'Louis Vuitton', name:'Neverfull MM', price:245000, stock:'in', cond:'Новая', added:'2026-12-12', desc:'Вместительный тоут на каждый день: лёгкая канва, ручки из натуральной кожи, съёмный клатч.', specs:[['Материал','Канва Monogram, кожа'],['Цвет','Бежевый'],['Комплект','Пыльник, коробка, чек']]},
+  {id:'dior-lady', cat:'bags', brand:'Dior', name:'Lady Dior, средняя', price:690000, stock:'order', cond:'Новая', added:'2026-12-11', desc:'Классическая структурная сумка со стёжкой Cannage и подвесками-буквами.', specs:[['Материал','Кожа ягнёнка'],['Цвет','Чёрный'],['Комплект','Пыльник, коробка, чек']]},
+  {id:'prada-reedition', cat:'bags', brand:'Prada', name:'Re-Edition 2005', price:185000, stock:'in', cond:'Новая', added:'2026-12-09', desc:'Лёгкая сумка через плечо с отстёгивающимся кошельком.', specs:[['Материал','Re-Nylon'],['Цвет','Чёрный'],['Комплект','Пыльник, чек']]},
+  {id:'bv-andiamo', cat:'bags', brand:'Bottega Veneta', name:'Andiamo, малая', price:520000, stock:'order', cond:'Новая', added:'2026-12-06', desc:'Мягкое плетение интреччато и металлический узел вместо застёжки.', specs:[['Материал','Кожа'],['Цвет','Карамель'],['Комплект','Пыльник, коробка, чек']]},
+  {id:'loewe-puzzle', cat:'bags', brand:'Loewe', name:'Puzzle, малая', price:410000, stock:'order', cond:'Новая', added:'2026-12-04', desc:'Геометричная сумка, которую можно носить в руке, на плече или через плечо.', specs:[['Материал','Телячья кожа'],['Цвет','Песочный'],['Комплект','Пыльник, чек']]},
+  {id:'gucci-jackie', cat:'bags', brand:'Gucci', name:'Jackie 1961, малая', price:330000, stock:'in', cond:'Новая', added:'2026-12-01', desc:'Сумка-хобо с фирменной застёжкой-пистоном.', specs:[['Материал','Кожа'],['Цвет','Белый'],['Комплект','Пыльник, коробка, чек']]},
+  {id:'cartier-love', cat:'jewelry', brand:'Cartier', name:'Love, браслет', price:690000, stock:'order', cond:'Новый', added:'2026-12-12', desc:'Браслет-икона с винтами и фирменной отвёрткой в комплекте.', specs:[['Металл','Жёлтое золото 750'],['Размер','Подберём по запястью'],['Комплект','Коробка, сертификат, чек']]},
+  {id:'vca-alhambra', cat:'jewelry', brand:'Van Cleef & Arpels', name:'Vintage Alhambra, подвеска', price:380000, stock:'order', cond:'Новая', added:'2026-12-10', desc:'Четырёхлистник на тонкой цепочке — главный символ дома.', specs:[['Металл','Жёлтое золото 750'],['Вставка','Перламутр'],['Комплект','Коробка, сертификат, чек']]},
+  {id:'bulgari-serpenti', cat:'jewelry', brand:'Bulgari', name:'Serpenti Viper, кольцо', price:260000, stock:'in', cond:'Новое', added:'2026-12-08', desc:'Кольцо в форме чешуи змеи, гибко повторяет палец.', specs:[['Металл','Розовое золото 750'],['Размер','16,5'],['Комплект','Коробка, сертификат, чек']]},
+  {id:'pearl-studs', cat:'jewelry', brand:'severova.select', name:'Пусеты с пресноводным жемчугом', price:14900, stock:'in', cond:'Новые', added:'2026-12-13', desc:'Ровный круглый жемчуг 8 мм с мягким блеском. Подходят на каждый день и в подарок.', specs:[['Металл','Серебро 925 с позолотой'],['Жемчуг','Пресноводный, 8 мм'],['Комплект','Шкатулка, сертификат']]},
+  {id:'baroque-necklace', cat:'jewelry', brand:'severova.select', name:'Колье из жемчуга барокко', price:39000, stock:'in', cond:'Новое', added:'2026-12-11', desc:'Жемчужины неправильной формы — каждое колье единственное в своём роде.', specs:[['Металл','Серебро 925 с позолотой'],['Жемчуг','Барокко, 9–11 мм'],['Комплект','Шкатулка, сертификат']]},
+  {id:'lab-studs', cat:'jewelry', brand:'severova.select', name:'Пусеты с синтетическими алмазами', price:68000, stock:'in', cond:'Новые', added:'2026-12-07', desc:'Классические пусеты с огранёнными синтетическими (выращенными) алмазами.', specs:[['Металл','Белое золото 585'],['Камни','Огранённые синтетические алмазы'],['Комплект','Шкатулка, сертификат лаборатории']]},
+  {id:'gm-lang', cat:'glasses', brand:'Gentle Monster', name:'Lang', price:32000, stock:'in', cond:'Новые', added:'2026-12-12', desc:'Крупная оправа с мягкими углами и тёмными линзами.', specs:[['Оправа','Ацетат, чёрный'],['Линзы','Защита UV400'],['Комплект','Футляр, салфетка']]},
+  {id:'celine-triomphe', cat:'glasses', brand:'Celine', name:'Triomphe', price:58000, stock:'in', cond:'Новые', added:'2026-12-10', desc:'Оправа «кошачий глаз» с золотистым знаком на дужке.', specs:[['Оправа','Ацетат, гавана'],['Линзы','Защита UV400'],['Комплект','Футляр, салфетка, чек']]},
+  {id:'prada-symbole', cat:'glasses', brand:'Prada', name:'Symbole', price:47000, stock:'order', cond:'Новые', added:'2026-12-05', desc:'Объёмная прямоугольная оправа с треугольным логотипом.', specs:[['Оправа','Ацетат, белый'],['Линзы','Защита UV400'],['Комплект','Футляр, салфетка, чек']]},
+  {id:'miumiu-regard', cat:'glasses', brand:'Miu Miu', name:'Regard', price:52000, stock:'in', cond:'Новые', added:'2026-12-03', desc:'Овальная оправа с металлической надписью на дужке.', specs:[['Оправа','Ацетат, чёрный'],['Линзы','Защита UV400'],['Комплект','Футляр, салфетка, чек']]},
+  {id:'cartier-tank', cat:'watches', brand:'Cartier', name:'Tank Must, малые', price:360000, stock:'in', cond:'Новые', added:'2026-12-12', desc:'Прямоугольный корпус и римские цифры — часы, которые подходят ко всему.', specs:[['Корпус','Сталь'],['Механизм','Кварц'],['Комплект','Коробка, гарантия, чек']]},
+  {id:'rolex-ladydatejust', cat:'watches', brand:'Rolex', name:'Lady-Datejust 28', price:1450000, stock:'order', cond:'С историей, отличное состояние', added:'2026-12-09', desc:'Женская классика Rolex с датой и рифлёным безелем.', specs:[['Корпус','Сталь и жёлтое золото'],['Механизм','Автоподзавод'],['Комплект','Коробка, документы']]},
+  {id:'cartier-panthere', cat:'watches', brand:'Cartier', name:'Panthère, малые', price:520000, stock:'order', cond:'С историей, отличное состояние', added:'2026-12-06', desc:'Мягкий браслет из звеньев, сидит на руке как украшение.', specs:[['Корпус','Сталь'],['Механизм','Кварц'],['Комплект','Коробка, документы']]},
+  {id:'omega-constellation', cat:'watches', brand:'Omega', name:'Constellation 28', price:410000, stock:'in', cond:'Новые', added:'2026-12-02', desc:'Узнаваемые «когти» на корпусе и перламутровый циферблат.', specs:[['Корпус','Сталь'],['Механизм','Автоподзавод'],['Комплект','Коробка, гарантия, чек']]}
+];
+
+/* ===== Состояние ===== */
+let P = DEMO.slice();
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('ss_' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('ss_' + k, JSON.stringify(v)); } catch(e){} }
+};
+let fav = new Set(store.get('fav', []));
+let cur = store.get('cur', 'RUB');
+const ui = {brand:'all', inStock:false, sort:'new'};
+let lastCat = '';
+const tg = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined ? window.Telegram.WebApp : null;
+
+/* ===== Помощники ===== */
+const $ = s => document.querySelector(s);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catOf = id => CATS.find(c => c.id === id);
+const byId = id => P.find(p => p.id === id);
+function money(rub){
+  if (rub == null) return 'Цена по запросу';
+  if (cur === 'RUB') return new Intl.NumberFormat('ru-RU').format(rub) + ' ₽';
+  const v = Math.round(rub / CONFIG.rates[cur] / 10) * 10;
+  return cur === 'USD' ? '$' + new Intl.NumberFormat('en-US').format(v) : new Intl.NumberFormat('ru-RU').format(v) + ' €';
+}
+const pic = (p, i) => {
+  const src = p.photos && p.photos[i || 0];
+  return src ? '<img src="' + esc(src) + '" alt="' + esc(p.brand + ' ' + p.name) + '">' : ART[p.cat];
+};
+const heartSvg = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
+
+function card(p){
+  const on = fav.has(p.id);
+  return '<div class="card">' +
+    '<a href="#p-' + esc(p.id) + '"><div class="ph">' + pic(p) + '</div>' +
+    '<div class="b t">' + esc(p.brand) + '</div><div class="n">' + esc(p.name) + '</div><div class="p">' + esc(money(p.price)) + '</div></a>' +
+    '<span class="tag' + (p.stock === 'order' ? ' o' : '') + '">' + (p.stock === 'order' ? 'Под заказ' : 'В наличии') + '</span>' +
+    '<button class="ic heart' + (on ? ' on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + on + '" aria-label="В избранное">' + heartSvg + '</button>' +
+  '</div>';
+}
+
+/* ===== Экраны ===== */
+function home(){
+  const fresh = P.slice().sort((a, b) => b.added.localeCompare(a.added)).slice(0, 8);
+  return '<div class="hero" style="margin-inline:calc(-1 * max(16px,4vw))">' + HERO + '</div>' +
+  '<div class="lead"><h1 class="t">Новая подборка</h1><p class="mut">Оригинальные сумки, украшения, очки и часы из бутиков — с чеком и видео вашего экземпляра.</p><a class="link t" href="#bags">Смотреть каталог</a></div>' +
+  '<section class="sec"><h2 class="t">Новинки</h2><p class="note">Демо-товары и цены — для примера, пока не подключён бот</p><div class="grid">' + fresh.map(card).join('') + '</div></section>' +
+  '<section class="sec"><h2 class="t">Разделы</h2><div class="cats">' + CATS.map(c => '<a href="#' + c.id + '"><div class="ph">' + ART[c.id] + '</div><span class="t">' + c.name + '</span><small>' + P.filter(p => p.cat === c.id).length + ' вещей</small></a>').join('') + '</div></section>' +
+  '<section class="trust"><h2 class="t">Только оригиналы</h2><ul><li>Чек из бутика</li><li>Фото серийного номера</li><li>Видео вашего экземпляра до отправки</li></ul></section>' +
+  '<section class="sec"><h2 class="t">Как заказать</h2><div class="steps">' +
+    '<div><b>Выберите вещь</b><p>Нажмите «Заказать» в карточке</p></div>' +
+    '<div><b>Подтверждение</b><p>Байер проверит наличие и пришлёт видео</p></div>' +
+    '<div><b>Оплата и доставка</b><p>Предоплата и отправка в любую страну</p></div>' +
+  '</div></section>';
+}
+
+function list(id){
+  const c = catOf(id);
+  if (lastCat !== id){ ui.brand = 'all'; lastCat = id; }
+  let items = P.filter(p => p.cat === id);
+  const brands = [...new Set(items.map(p => p.brand))];
+  if (ui.brand !== 'all') items = items.filter(p => p.brand === ui.brand);
+  if (ui.inStock) items = items.filter(p => p.stock === 'in');
+  items.sort(ui.sort === 'cheap' ? (a, b) => (a.price || 0) - (b.price || 0) : ui.sort === 'dear' ? (a, b) => (b.price || 0) - (a.price || 0) : (a, b) => b.added.localeCompare(a.added));
+  return '<div class="top"><h1 class="t">' + c.name + '</h1><span class="mut" style="font-size:14px">' + items.length + ' ' + plural(items.length) + '</span></div>' +
+  '<div class="chips" role="group" aria-label="Бренды">' + ['all'].concat(brands).map(b => '<button data-brand="' + esc(b) + '" class="' + (ui.brand === b ? 'on' : '') + '">' + (b === 'all' ? 'Все бренды' : esc(b)) + '</button>').join('') + '</div>' +
+  '<div class="tools"><label for="stockOnly"><input type="checkbox" id="stockOnly"' + (ui.inStock ? ' checked' : '') + '>Только в наличии</label>' +
+  '<label for="sortSel" class="mut">Порядок <select id="sortSel"><option value="new"' + (ui.sort === 'new' ? ' selected' : '') + '>Сначала новые</option><option value="cheap"' + (ui.sort === 'cheap' ? ' selected' : '') + '>Сначала дешевле</option><option value="dear"' + (ui.sort === 'dear' ? ' selected' : '') + '>Сначала дороже</option></select></label></div>' +
+  (items.length ? '<div class="grid">' + items.map(card).join('') + '</div>' : '<p class="empty">Здесь пока пусто. Снимите фильтр или загляните позже.</p>');
+}
+function plural(n){ const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'вещь' : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 'вещи' : 'вещей'; }
+
+function product(p){
+  const c = catOf(p.cat), shots = SHOTS[p.cat], on = fav.has(p.id);
+  const slides = shots.map((s, i) => '<figure class="slide" id="s' + i + '" style="margin:0"><div class="ph">' + pic(p, i) + '</div><figcaption>' + esc(s) + '</figcaption></figure>').join('');
+  const thumbs = shots.map((s, i) => '<button data-shot="' + i + '" aria-label="' + esc(s) + '"' + (i ? '' : ' class="on"') + '><div class="ph">' + (p.photos && p.photos[i] ? pic(p, i) : ART[p.cat]) + '</div></button>').join('');
+  const more = P.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
+  const ask = CONFIG.telegram ? '<a class="btn l t" href="https://t.me/' + esc(CONFIG.telegram) + '">Задать вопрос в Telegram</a>' : '<button class="btn l t" data-ask>Задать вопрос в Telegram</button>';
+  return '<a class="back" href="#' + c.id + '">← ' + c.name + '</a>' +
+  '<div class="pv"><div class="gal"><div class="slides" id="slides" tabindex="0" aria-label="Фотографии товара">' + slides + '</div>' +
+    '<div class="arrows"><button data-step="-1" aria-label="Предыдущее фото">←</button><button data-step="1" aria-label="Следующее фото">→</button></div>' +
+    '<div class="thumbs" role="group" aria-label="Детали">' + thumbs + '</div></div>' +
+  '<div class="info"><div class="b t">' + esc(p.brand) + '</div><h1>' + esc(p.name) + '</h1>' +
+    '<div class="price"><strong>' + esc(money(p.price)) + '</strong>' + curSwitch() + '</div>' +
+    '<div class="state"><i class="' + (p.stock === 'order' ? 'o' : '') + '"></i>' + (p.stock === 'order' ? 'Под заказ — срок байер назовёт при подтверждении' : 'В наличии — отправим после подтверждения') + '</div>' +
+    '<div class="small">Состояние: ' + esc(p.cond) + '</div>' +
+    '<div class="row2" style="margin-top:10px"><a class="btn t" href="#order-' + esc(p.id) + '">Заказать</a><button class="btn l' + (on ? ' on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + on + '" aria-label="В избранное">' + heartSvg + '</button></div>' +
+    ask +
+    '<p class="desc">' + esc(p.desc) + '</p>' +
+    '<dl>' + p.specs.map(s => '<dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd>').join('') + '</dl>' +
+    '<div class="box"><h2 class="t">Подлинность</h2><ul><li>Чек из бутика</li><li>Серийный номер — на фото выше</li><li>Видео вашего экземпляра перед отправкой</li></ul></div>' +
+    '<p class="small">Доставка по всему миру. Стоимость и срок назовём при подтверждении заказа.</p>' +
+  '</div></div>' +
+  (more.length ? '<section class="sec"><h2 class="t">Ещё в разделе</h2><div class="grid">' + more.map(card).join('') + '</div></section>' : '');
+}
+function curSwitch(){ return '<div class="cur" role="group" aria-label="Валюта">' + ['RUB','USD','EUR'].map(k => '<button data-cur="' + k + '" class="' + (cur === k ? 'on' : '') + '">' + ({RUB:'₽',USD:'$',EUR:'€'})[k] + '</button>').join('') + '</div>'; }
+
+function order(p){
+  const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+  const nick = u && u.username ? '@' + u.username : '';
+  const nm = u ? [u.first_name, u.last_name].filter(Boolean).join(' ') : '';
+  return '<a class="back" href="#p-' + esc(p.id) + '">← К товару</a>' +
+  '<form id="orderForm" novalidate><div class="top" style="padding-top:8px"><h1 class="t">Оформление заказа</h1></div>' +
+  '<div class="sum"><div class="ph">' + pic(p) + '</div><div><div class="t" style="font-size:11px">' + esc(p.brand) + '</div><div>' + esc(p.name) + '</div><div style="font-weight:500">' + esc(money(p.price)) + '</div></div></div>' +
+  '<label class="f" for="oName"><span>Имя</span><input id="oName" name="name" required autocomplete="name" value="' + esc(nm) + '" placeholder="Как к вам обращаться"></label>' +
+  '<label class="f" for="oTg"><span>Telegram' + (nick ? ' — подставлен автоматически' : '') + '</span><input id="oTg" name="tg" value="' + esc(nick) + '" placeholder="@ник"></label>' +
+  '<label class="f" for="oPhone"><span>Телефон — на случай, если Telegram недоступен</span><input id="oPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>' +
+  '<label class="f" for="oCountry"><span>Страна</span><input id="oCountry" name="country" required autocomplete="country-name" placeholder="Например, Россия"></label>' +
+  '<label class="f" for="oCity"><span>Город</span><input id="oCity" name="city" required autocomplete="address-level2"></label>' +
+  '<fieldset><legend class="t">Оплата</legend>' +
+    '<label class="opt" for="pPre"><input type="radio" id="pPre" name="pay" value="Предоплата" checked><div><b>Предоплата</b><small>Остальное — после видео вашего экземпляра</small></div></label>' +
+    '<label class="opt" for="pFull"><input type="radio" id="pFull" name="pay" value="Полная оплата"><div><b>Полная оплата</b><small>Реквизиты пришлём в Telegram</small></div></label>' +
+  '</fieldset>' +
+  '<label class="f" for="oNote"><span>Комментарий</span><textarea id="oNote" name="note" placeholder="Цвет, размер, пожелания"></textarea></label>' +
+  '<p class="small" id="oErr" role="alert" style="color:#b42318;min-height:1.5em;margin-top:8px"></p>' +
+  '<button class="btn t" type="submit">Отправить заявку</button>' +
+  '<p class="small" style="text-align:center;margin-top:10px">Байер свяжется с вами в Telegram, подтвердит наличие и пришлёт реквизиты.</p></form>';
+}
+
+function favorites(){
+  const items = P.filter(p => fav.has(p.id));
+  return '<div class="top"><h1 class="t">Избранное</h1></div>' + (items.length ? '<div class="grid">' + items.map(card).join('') + '</div>' : '<p class="empty">Нажмите на сердечко у вещи, и она появится здесь.</p>');
+}
+
+function done(text){
+  return '<div class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><h1 class="t" style="margin:0;font-size:20px">Заявка отправлена</h1>' +
+  '<p class="mut" style="margin:0">Байер напишет вам в Telegram, подтвердит наличие и пришлёт видео вашего экземпляра.</p>' +
+  '<pre id="orderText">' + esc(text) + '</pre><button class="btn l t" data-copy>Скопировать заявку</button><a class="link t" href="#home">Вернуться в каталог</a></div>';
+}
+
+/* ===== Иллюстрация главной (заменится вашим фото) ===== */
+const HERO = '<svg viewBox="0 0 600 380" role="img" aria-label="Сумка, часы, очки и жемчуг">' +
+ '<ellipse cx="320" cy="334" rx="270" ry="14" fill="#e6e1da"/>' +
+ '<path d="M172 152c0-58 30-88 68-88s68 30 68 88" fill="none" stroke="#8c857b" stroke-width="9" stroke-linecap="round"/>' +
+ '<path d="M140 152h200l18 158a12 12 0 0 1-12 13H134a12 12 0 0 1-12-13z" fill="#e3ddd4"/>' +
+ '<path d="M302 152h38l18 158a12 12 0 0 1-12 13h-30z" fill="#d6cfc4"/>' +
+ '<path d="M140 152h200l-14 56H154z" fill="#d9d2c8"/>' +
+ '<path d="M150 160h80" stroke="#efebe5" stroke-width="3" stroke-linecap="round"/>' +
+ '<rect x="228" y="196" width="24" height="20" rx="3" fill="#b9ad97"/>' +
+ '<rect x="424" y="196" width="32" height="46" rx="6" fill="#cfc7bb"/><rect x="424" y="296" width="32" height="30" rx="6" fill="#c6beb1"/>' +
+ '<circle cx="440" cy="268" r="36" fill="#c9b99a"/><circle cx="440" cy="268" r="28" fill="#f7f4ef"/>' +
+ '<path d="M440 268v-17M440 268l12 8" stroke="#5c564e" stroke-width="3" stroke-linecap="round"/><path d="M476 262v12" stroke="#b5a585" stroke-width="5" stroke-linecap="round"/>' +
+ '<rect x="232" y="288" width="70" height="40" rx="18" fill="#34302c"/><rect x="314" y="288" width="70" height="40" rx="18" fill="#34302c"/>' +
+ '<path d="M302 300c4-6 8-6 12 0" stroke="#34302c" stroke-width="5" fill="none"/><path d="M244 298h20M326 298h20" stroke="#5f5953" stroke-width="3" stroke-linecap="round"/>' +
+ [[572,320],[565,326],[548,330],[524,332],[500,330],[483,326],[476,320],[483,314],[500,310],[524,308],[548,310],[565,314]].map(c => '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="6.5" fill="#f4f0e9" stroke="#d6cdc0" stroke-width="1.5"/>').join('') +
+ '</svg>';
+
+/* ===== Маршруты ===== */
+let view = '';
+function route(){
+  const h = location.hash.slice(1) || 'home';
+  const app = $('#app');
+  let html, navOn = '';
+  if (h === 'home') html = home();
+  else if (catOf(h)) { html = list(h); navOn = h; }
+  else if (h === 'favorites') html = favorites();
+  else if (h.startsWith('p-') && byId(h.slice(2))) { const p = byId(h.slice(2)); html = product(p); navOn = p.cat; }
+  else if (h.startsWith('order-') && byId(h.slice(6))) { const p = byId(h.slice(6)); html = order(p); navOn = p.cat; }
+  else html = home();
+  app.innerHTML = html;
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.c === navOn));
+  if (view !== h) window.scrollTo(0, 0);
+  view = h;
+  if (tg && tg.BackButton) { h === 'home' ? tg.BackButton.hide() : tg.BackButton.show(); }
+  paintCur();
+}
+function rerender(){ const y = window.scrollY; view = location.hash.slice(1) || 'home'; route(); window.scrollTo(0, y); }
+function paintCur(){
+  document.querySelectorAll('[data-cur]').forEach(b => b.classList.toggle('on', b.dataset.cur === cur));
+  $('#rateNote').textContent = cur === 'RUB' ? 'Цены в рублях' : 'Пересчёт по курсу ЦБ РФ на ' + CONFIG.ratesDate + '. Точную сумму назовём при заказе.';
+}
+function favCount(){ $('#favCount').textContent = fav.size || ''; }
+
+/* ===== События ===== */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-fav],[data-cur],[data-brand],[data-step],[data-shot],[data-ask],[data-copy]');
+  if (!t) return;
+  if (t.dataset.fav){ const id = t.dataset.fav; fav.has(id) ? fav.delete(id) : fav.add(id); store.set('fav', [...fav]); favCount(); rerender(); }
+  else if (t.dataset.cur){ cur = t.dataset.cur; store.set('cur', cur); rerender(); }
+  else if (t.dataset.brand){ ui.brand = t.dataset.brand; rerender(); }
+  else if (t.dataset.step){ const s = $('#slides'); s.scrollBy({left: s.clientWidth * Number(t.dataset.step), behavior:'smooth'}); }
+  else if (t.dataset.shot){ const s = $('#slides'); s.scrollTo({left: s.clientWidth * Number(t.dataset.shot), behavior:'smooth'}); }
+  else if ('ask' in t.dataset){ toast('Ссылка на Telegram байера появится после подключения бота'); }
+  else if ('copy' in t.dataset){ const txt = $('#orderText').textContent; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('Заявка скопирована'), () => toast('Выделите текст и скопируйте вручную')); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'stockOnly'){ ui.inStock = e.target.checked; rerender(); }
+  if (e.target.id === 'sortSel'){ ui.sort = e.target.value; rerender(); }
+});
+document.addEventListener('scroll', e => {
+  if (e.target.id !== 'slides') return;
+  const s = e.target, i = Math.round(s.scrollLeft / s.clientWidth);
+  document.querySelectorAll('.thumbs button').forEach((b, k) => b.classList.toggle('on', k === i));
+}, true);
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'slides' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')){ e.preventDefault(); e.target.scrollBy({left: e.target.clientWidth * (e.key === 'ArrowRight' ? 1 : -1), behavior:'smooth'}); }
+  if (e.key === 'Escape') closeSearch();
+});
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'orderForm') return;
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f).entries());
+  const err = $('#oErr');
+  if (!d.name.trim() || !d.country.trim() || !d.city.trim()) { err.textContent = 'Заполните имя, страну и город.'; return; }
+  if (!d.tg.trim() && !d.phone.trim()) { err.textContent = 'Оставьте Telegram или телефон, чтобы байер мог с вами связаться.'; return; }
+  const p = byId(location.hash.slice(7));
+  const text = 'Заказ: ' + p.brand + ' — ' + p.name + '\nЦена: ' + money(p.price) + '\nИмя: ' + d.name + '\nTelegram: ' + (d.tg || '—') + '\nТелефон: ' + (d.phone || '—') + '\nДоставка: ' + d.country + ', ' + d.city + '\nОплата: ' + d.pay + (d.note ? '\nКомментарий: ' + d.note : '');
+  if (CONFIG.api){
+    try {
+      const r = await fetch(CONFIG.api + '/orders', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({product:p.id, ...d, initData: tg ? tg.initData : ''})});
+      if (!r.ok) throw new Error(r.status);
+    } catch(x) { err.textContent = 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.'; return; }
+  }
+  $('#app').innerHTML = done(text);
+  window.scrollTo(0, 0);
+});
+
+/* Поиск */
+function openSearch(){ $('#srch').classList.add('on'); $('#q').value = ''; renderRes(''); $('#q').focus(); }
+function closeSearch(){ $('#srch').classList.remove('on'); }
+function renderRes(q){
+  q = q.trim().toLowerCase();
+  const items = q ? P.filter(p => (p.brand + ' ' + p.name).toLowerCase().includes(q)) : [];
+  $('#res').innerHTML = q && !items.length ? '<li class="empty">Ничего не нашли. Напишите байеру — найдём под заказ.</li>' :
+    items.map(p => '<li><a href="#p-' + esc(p.id) + '" data-close><span><span class="t" style="font-size:11px">' + esc(p.brand) + '</span><br>' + esc(p.name) + '</span><span>' + esc(money(p.price)) + '</span></a></li>').join('');
+}
+$('#openSearch').addEventListener('click', openSearch);
+$('#closeSearch').addEventListener('click', closeSearch);
+$('#q').addEventListener('input', e => renderRes(e.target.value));
+$('#res').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeSearch(); });
+
+/* ===== Запуск ===== */
+async function start(){
+  if (tg){
+    tg.ready(); tg.expand();
+    try { tg.setHeaderColor('#ffffff'); tg.setBackgroundColor('#ffffff'); } catch(x){}
+    tg.BackButton.onClick(() => history.length > 1 ? history.back() : (location.hash = 'home'));
+    const sp = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+    if (sp && !location.hash) location.hash = 'p-' + sp;
+  }
+  if (CONFIG.api){
+    try { const r = await fetch(CONFIG.api + '/products'); if (r.ok) { const data = await r.json(); if (Array.isArray(data.products)) P = data.products; if (data.rates) CONFIG.rates = data.rates; if (data.ratesDate) CONFIG.ratesDate = data.ratesDate; } } catch(x){}
+  }
+  favCount();
+  route();
+}
+window.addEventListener('hashchange', route);
+start();
+}
+</script>
+</body>
+</html>
