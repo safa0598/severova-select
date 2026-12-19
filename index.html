@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Каталог severova.select</title>
-<meta name="claude:search" content="Мобильный каталог бутика severova.select: женские сумки, украшения, очки и часы. Покупательница листает разделы, фильтрует по брендам, открывает карточку товара с галереей деталей и оформляет заказ. Белый минималистичный стиль в духе галерейных бутиков, работает как Telegram Mini App и как сайт.">
+<meta name="claude:search" content="Мобильный каталог бутика severova.select: женские сумки, украшения, очки и часы. Пока разделы показывают «Скоро в наличии» и ведут в Telegram-канал; когда появятся вещи, покупательница сможет фильтровать по брендам, открывать карточку с галереей деталей и оформлять заказ. Белый минималистичный стиль в духе галерейных бутиков, работает как Telegram Mini App и как сайт.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Tenor+Sans&family=Manrope:wght@400;500;600&display=swap">
 <style>
@@ -109,6 +109,12 @@ footer{padding:36px 16px 48px;display:flex;flex-direction:column;align-items:cen
 .tools input{width:18px;height:18px;accent-color:var(--ink)}
 .tools select{height:44px;border:0;background:var(--bg);font-size:16px;cursor:pointer}
 .empty{text-align:center;padding:60px 16px;color:var(--mut)}
+.soon{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:28px 16px 56px}
+.soon .ph{width:min(240px,60%);aspect-ratio:1/1}
+.soon h2{margin:6px 0 0;font-size:18px}
+.soon p{margin:0;max-width:30em;color:var(--mut)}
+.soon .btn{max-width:320px}
+.badge{display:inline-block;margin-top:6px;font-size:12px;padding:3px 10px;border:1px solid var(--ink)}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;color:var(--mut)}
 .pv{display:grid;gap:28px;padding-bottom:20px}
 @media(min-width:900px){.pv{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:start}}
@@ -194,6 +200,7 @@ legend{font-size:13px;margin-bottom:8px}
 /* ===== Настройки ===== */
 const CONFIG = {
   telegram: '',            // ник байерши в Telegram без @, например 'severova_select'
+  channel: 'severovaselect',   // канал, куда ведёт кнопка «Следить в канале»
   api: '',                 // адрес сервера бота: оттуда берутся товары и туда уходят заказы
   rates: {USD: 83.25, EUR: 89.92},   // курс ЦБ РФ на 8 декабря 2026 — бот будет обновлять сам
   ratesDate: '8 декабря 2026'
@@ -218,32 +225,10 @@ const ART = {
   watches:'<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M50 22h20l-2 24H52z"/><path d="M52 94h16l2 24H50z"/><circle cx="60" cy="70" r="24"/><circle cx="60" cy="70" r="18"/><path d="M60 70V58M60 70l8 5"/><path d="M84 67v6"/></svg>'
 };
 
-/* Демо-товары. После подключения бота список приходит с сервера, а фото — из ваших снимков. */
-const DEMO = [
-  {id:'lv-neverfull', cat:'bags', brand:'Louis Vuitton', name:'Neverfull MM', price:245000, stock:'in', cond:'Новая', added:'2026-12-12', desc:'Вместительный тоут на каждый день: лёгкая канва, ручки из натуральной кожи, съёмный клатч.', specs:[['Материал','Канва Monogram, кожа'],['Цвет','Бежевый'],['Комплект','Пыльник, коробка, чек']]},
-  {id:'dior-lady', cat:'bags', brand:'Dior', name:'Lady Dior, средняя', price:690000, stock:'order', cond:'Новая', added:'2026-12-11', desc:'Классическая структурная сумка со стёжкой Cannage и подвесками-буквами.', specs:[['Материал','Кожа ягнёнка'],['Цвет','Чёрный'],['Комплект','Пыльник, коробка, чек']]},
-  {id:'prada-reedition', cat:'bags', brand:'Prada', name:'Re-Edition 2005', price:185000, stock:'in', cond:'Новая', added:'2026-12-09', desc:'Лёгкая сумка через плечо с отстёгивающимся кошельком.', specs:[['Материал','Re-Nylon'],['Цвет','Чёрный'],['Комплект','Пыльник, чек']]},
-  {id:'bv-andiamo', cat:'bags', brand:'Bottega Veneta', name:'Andiamo, малая', price:520000, stock:'order', cond:'Новая', added:'2026-12-06', desc:'Мягкое плетение интреччато и металлический узел вместо застёжки.', specs:[['Материал','Кожа'],['Цвет','Карамель'],['Комплект','Пыльник, коробка, чек']]},
-  {id:'loewe-puzzle', cat:'bags', brand:'Loewe', name:'Puzzle, малая', price:410000, stock:'order', cond:'Новая', added:'2026-12-04', desc:'Геометричная сумка, которую можно носить в руке, на плече или через плечо.', specs:[['Материал','Телячья кожа'],['Цвет','Песочный'],['Комплект','Пыльник, чек']]},
-  {id:'gucci-jackie', cat:'bags', brand:'Gucci', name:'Jackie 1961, малая', price:330000, stock:'in', cond:'Новая', added:'2026-12-01', desc:'Сумка-хобо с фирменной застёжкой-пистоном.', specs:[['Материал','Кожа'],['Цвет','Белый'],['Комплект','Пыльник, коробка, чек']]},
-  {id:'cartier-love', cat:'jewelry', brand:'Cartier', name:'Love, браслет', price:690000, stock:'order', cond:'Новый', added:'2026-12-12', desc:'Браслет-икона с винтами и фирменной отвёрткой в комплекте.', specs:[['Металл','Жёлтое золото 750'],['Размер','Подберём по запястью'],['Комплект','Коробка, сертификат, чек']]},
-  {id:'vca-alhambra', cat:'jewelry', brand:'Van Cleef & Arpels', name:'Vintage Alhambra, подвеска', price:380000, stock:'order', cond:'Новая', added:'2026-12-10', desc:'Четырёхлистник на тонкой цепочке — главный символ дома.', specs:[['Металл','Жёлтое золото 750'],['Вставка','Перламутр'],['Комплект','Коробка, сертификат, чек']]},
-  {id:'bulgari-serpenti', cat:'jewelry', brand:'Bulgari', name:'Serpenti Viper, кольцо', price:260000, stock:'in', cond:'Новое', added:'2026-12-08', desc:'Кольцо в форме чешуи змеи, гибко повторяет палец.', specs:[['Металл','Розовое золото 750'],['Размер','16,5'],['Комплект','Коробка, сертификат, чек']]},
-  {id:'pearl-studs', cat:'jewelry', brand:'severova.select', name:'Пусеты с пресноводным жемчугом', price:14900, stock:'in', cond:'Новые', added:'2026-12-13', desc:'Ровный круглый жемчуг 8 мм с мягким блеском. Подходят на каждый день и в подарок.', specs:[['Металл','Серебро 925 с позолотой'],['Жемчуг','Пресноводный, 8 мм'],['Комплект','Шкатулка, сертификат']]},
-  {id:'baroque-necklace', cat:'jewelry', brand:'severova.select', name:'Колье из жемчуга барокко', price:39000, stock:'in', cond:'Новое', added:'2026-12-11', desc:'Жемчужины неправильной формы — каждое колье единственное в своём роде.', specs:[['Металл','Серебро 925 с позолотой'],['Жемчуг','Барокко, 9–11 мм'],['Комплект','Шкатулка, сертификат']]},
-  {id:'lab-studs', cat:'jewelry', brand:'severova.select', name:'Пусеты с синтетическими алмазами', price:68000, stock:'in', cond:'Новые', added:'2026-12-07', desc:'Классические пусеты с огранёнными синтетическими (выращенными) алмазами.', specs:[['Металл','Белое золото 585'],['Камни','Огранённые синтетические алмазы'],['Комплект','Шкатулка, сертификат лаборатории']]},
-  {id:'gm-lang', cat:'glasses', brand:'Gentle Monster', name:'Lang', price:32000, stock:'in', cond:'Новые', added:'2026-12-12', desc:'Крупная оправа с мягкими углами и тёмными линзами.', specs:[['Оправа','Ацетат, чёрный'],['Линзы','Защита UV400'],['Комплект','Футляр, салфетка']]},
-  {id:'celine-triomphe', cat:'glasses', brand:'Celine', name:'Triomphe', price:58000, stock:'in', cond:'Новые', added:'2026-12-10', desc:'Оправа «кошачий глаз» с золотистым знаком на дужке.', specs:[['Оправа','Ацетат, гавана'],['Линзы','Защита UV400'],['Комплект','Футляр, салфетка, чек']]},
-  {id:'prada-symbole', cat:'glasses', brand:'Prada', name:'Symbole', price:47000, stock:'order', cond:'Новые', added:'2026-12-05', desc:'Объёмная прямоугольная оправа с треугольным логотипом.', specs:[['Оправа','Ацетат, белый'],['Линзы','Защита UV400'],['Комплект','Футляр, салфетка, чек']]},
-  {id:'miumiu-regard', cat:'glasses', brand:'Miu Miu', name:'Regard', price:52000, stock:'in', cond:'Новые', added:'2026-12-03', desc:'Овальная оправа с металлической надписью на дужке.', specs:[['Оправа','Ацетат, чёрный'],['Линзы','Защита UV400'],['Комплект','Футляр, салфетка, чек']]},
-  {id:'cartier-tank', cat:'watches', brand:'Cartier', name:'Tank Must, малые', price:360000, stock:'in', cond:'Новые', added:'2026-12-12', desc:'Прямоугольный корпус и римские цифры — часы, которые подходят ко всему.', specs:[['Корпус','Сталь'],['Механизм','Кварц'],['Комплект','Коробка, гарантия, чек']]},
-  {id:'rolex-ladydatejust', cat:'watches', brand:'Rolex', name:'Lady-Datejust 28', price:1450000, stock:'order', cond:'С историей, отличное состояние', added:'2026-12-09', desc:'Женская классика Rolex с датой и рифлёным безелем.', specs:[['Корпус','Сталь и жёлтое золото'],['Механизм','Автоподзавод'],['Комплект','Коробка, документы']]},
-  {id:'cartier-panthere', cat:'watches', brand:'Cartier', name:'Panthère, малые', price:520000, stock:'order', cond:'С историей, отличное состояние', added:'2026-12-06', desc:'Мягкий браслет из звеньев, сидит на руке как украшение.', specs:[['Корпус','Сталь'],['Механизм','Кварц'],['Комплект','Коробка, документы']]},
-  {id:'omega-constellation', cat:'watches', brand:'Omega', name:'Constellation 28', price:410000, stock:'in', cond:'Новые', added:'2026-12-02', desc:'Узнаваемые «когти» на корпусе и перламутровый циферблат.', specs:[['Корпус','Сталь'],['Механизм','Автоподзавод'],['Комплект','Коробка, гарантия, чек']]}
-];
+/* Товары появятся здесь, когда подключим бота. Пока каталог показывает «Скоро в наличии». */
 
 /* ===== Состояние ===== */
-let P = DEMO.slice();
+let P = [];
 const store = {
   get(k, d){ try { const v = localStorage.getItem('ss_' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
   set(k, v){ try { localStorage.setItem('ss_' + k, JSON.stringify(v)); } catch(e){} }
@@ -272,6 +257,13 @@ const pic = (p, i) => {
 const heartSvg = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
 
+const chanUrl = () => 'https://t.me/' + CONFIG.channel;
+function soonBlock(cat){
+  return '<div class="soon"><div class="ph">' + ART[cat] + '</div><h2 class="t">Скоро в наличии</h2>' +
+    '<p>Отбираем первые вещи в бутиках. Покажем их в канале — подпишитесь, чтобы не пропустить.</p>' +
+    '<a class="btn t" href="' + chanUrl() + '" data-tg-link>Следить в канале</a></div>';
+}
+
 function card(p){
   const on = fav.has(p.id);
   return '<div class="card">' +
@@ -285,10 +277,13 @@ function card(p){
 /* ===== Экраны ===== */
 function home(){
   const fresh = P.slice().sort((a, b) => b.added.localeCompare(a.added)).slice(0, 8);
+  const count = id => P.filter(p => p.cat === id).length;
   return '<div class="hero" style="margin-inline:calc(-1 * max(16px,4vw))">' + HERO + '</div>' +
-  '<div class="lead"><h1 class="t">Новая подборка</h1><p class="mut">Оригинальные сумки, украшения, очки и часы из бутиков — с чеком и видео вашего экземпляра.</p><a class="link t" href="#bags">Смотреть каталог</a></div>' +
-  '<section class="sec"><h2 class="t">Новинки</h2><p class="note">Демо-товары и цены — для примера, пока не подключён бот</p><div class="grid">' + fresh.map(card).join('') + '</div></section>' +
-  '<section class="sec"><h2 class="t">Разделы</h2><div class="cats">' + CATS.map(c => '<a href="#' + c.id + '"><div class="ph">' + ART[c.id] + '</div><span class="t">' + c.name + '</span><small>' + P.filter(p => p.cat === c.id).length + ' вещей</small></a>').join('') + '</div></section>' +
+  (P.length
+    ? '<div class="lead"><h1 class="t">Новая подборка</h1><p class="mut">Оригинальные сумки, украшения, очки и часы из бутиков — с чеком и видео вашего экземпляра.</p><a class="link t" href="#bags">Смотреть каталог</a></div>' +
+      '<section class="sec"><h2 class="t">Новинки</h2><div class="grid">' + fresh.map(card).join('') + '</div></section>'
+    : '<div class="lead"><h1 class="t">Первая подборка — совсем скоро</h1><p class="mut">Отбираем оригинальные сумки, украшения, очки и часы в бутиках. Первыми покажем их в канале.</p><a class="btn t" style="max-width:320px" href="' + chanUrl() + '" data-tg-link>Следить в канале</a></div>') +
+  '<section class="sec"><h2 class="t">Разделы</h2><div class="cats">' + CATS.map(c => '<a href="#' + c.id + '"><div class="ph">' + ART[c.id] + '</div><span class="t">' + c.name + '</span>' + (count(c.id) ? '<small>' + count(c.id) + ' ' + plural(count(c.id)) + '</small>' : '<small>Скоро в наличии</small>') + '</a>').join('') + '</div></section>' +
   '<section class="trust"><h2 class="t">Только оригиналы</h2><ul><li>Чек из бутика</li><li>Фото серийного номера</li><li>Видео вашего экземпляра до отправки</li></ul></section>' +
   '<section class="sec"><h2 class="t">Как заказать</h2><div class="steps">' +
     '<div><b>Выберите вещь</b><p>Нажмите «Заказать» в карточке</p></div>' +
@@ -301,6 +296,7 @@ function list(id){
   const c = catOf(id);
   if (lastCat !== id){ ui.brand = 'all'; lastCat = id; }
   let items = P.filter(p => p.cat === id);
+  if (!items.length) return '<div class="top"><h1 class="t">' + c.name + '</h1></div>' + soonBlock(id);
   const brands = [...new Set(items.map(p => p.brand))];
   if (ui.brand !== 'all') items = items.filter(p => p.brand === ui.brand);
   if (ui.inStock) items = items.filter(p => p.stock === 'in');
@@ -409,6 +405,8 @@ function route(){
 }
 function rerender(){ const y = window.scrollY; view = location.hash.slice(1) || 'home'; route(); window.scrollTo(0, y); }
 function paintCur(){
+  const empty = !P.length;
+  $('#foot .cur').hidden = empty; $('#rateNote').hidden = empty;
   document.querySelectorAll('[data-cur]').forEach(b => b.classList.toggle('on', b.dataset.cur === cur));
   $('#rateNote').textContent = cur === 'RUB' ? 'Цены в рублях' : 'Пересчёт по курсу ЦБ РФ на ' + CONFIG.ratesDate + '. Точную сумму назовём при заказе.';
 }
@@ -425,6 +423,10 @@ document.addEventListener('click', e => {
   else if (t.dataset.shot){ const s = $('#slides'); s.scrollTo({left: s.clientWidth * Number(t.dataset.shot), behavior:'smooth'}); }
   else if ('ask' in t.dataset){ toast('Ссылка на Telegram байера появится после подключения бота'); }
   else if ('copy' in t.dataset){ const txt = $('#orderText').textContent; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('Заявка скопирована'), () => toast('Выделите текст и скопируйте вручную')); }
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-tg-link]');
+  if (a && tg && tg.openTelegramLink){ e.preventDefault(); tg.openTelegramLink(a.href); }
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'stockOnly'){ ui.inStock = e.target.checked; rerender(); }
@@ -464,7 +466,7 @@ function closeSearch(){ $('#srch').classList.remove('on'); }
 function renderRes(q){
   q = q.trim().toLowerCase();
   const items = q ? P.filter(p => (p.brand + ' ' + p.name).toLowerCase().includes(q)) : [];
-  $('#res').innerHTML = q && !items.length ? '<li class="empty">Ничего не нашли. Напишите байеру — найдём под заказ.</li>' :
+  $('#res').innerHTML = q && !P.length ? '<li class="empty">Первые вещи появятся совсем скоро — следите за каналом.</li>' : q && !items.length ? '<li class="empty">Ничего не нашли. Напишите байеру — найдём под заказ.</li>' :
     items.map(p => '<li><a href="#p-' + esc(p.id) + '" data-close><span><span class="t" style="font-size:11px">' + esc(p.brand) + '</span><br>' + esc(p.name) + '</span><span>' + esc(money(p.price)) + '</span></a></li>').join('');
 }
 $('#openSearch').addEventListener('click', openSearch);
